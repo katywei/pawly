@@ -1,0 +1,112 @@
+@use "../utils/variables" as v;
+
+.subscribe-form {
+  width: 100%;
+  max-width: v.$subscribe-form-width;
+  justify-self: center;
+}
+
+.subscribe-form__control {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 5px 7px 19px;
+  border: 1px solid v.$color-border-default;
+  border-radius: v.$radius-pill;
+  background-color: v.$color-surface-newsletter-input;
+}
+
+.subscribe-form__email {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: v.$radius-pill;
+  color: v.$color-text-primary;
+  background-color: transparent;
+}
+
+.subscribe-form__email::placeholder {
+  color: v.$color-text-secondary;
+  opacity: 1;
+}
+
+.subscribe-form__email:focus {
+  outline: none;
+}
+
+.subscribe-form__control:has(.subscribe-form__email:focus) {
+  outline: 2px solid v.$color-action-primary;
+  outline-offset: 2px;
+}
+
+.subscribe-form .subscribe-form__submit {
+  min-width: 128px;
+  min-height: 38px;
+  flex: none;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  background-color: v.$color-action-primary;
+}
+
+@media (hover: hover) {
+  .subscribe-form .subscribe-form__submit:hover {
+    background-color: v.$color-action-primary-hover;
+  }
+}
+
+.subscribe-form__message {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.subscribe-form__message:not(:empty) {
+  margin-top: 8px;
+}
+
+.subscribe-form__control:has(.subscribe-form__email[aria-invalid="true"]) {
+  border-color: v.$color-feedback-error;
+}
+
+.subscribe-form:has(.subscribe-form__email[aria-invalid="true"]) .subscribe-form__message {
+  color: v.$color-feedback-error;
+}
+
+@media (max-width: v.$breakpoint-desktop) {
+  .subscribe-form__control { padding-right: 7px; }
+}
+
+// Ниже этой ширины поле рядом с кнопкой становится слишком узким для адреса.
+@media (max-width: v.$breakpoint-subscribe-stack) {
+  .subscribe-form__control {
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+  }
+
+  .subscribe-form__email {
+    min-height: 48px;
+    padding-inline: 19px;
+    border: 1px solid v.$color-border-default;
+    background-color: v.$color-surface-newsletter-input;
+  }
+
+  .subscribe-form__control:has(.subscribe-form__email:focus) { outline: none; }
+
+  .subscribe-form__email:focus {
+    outline: 2px solid v.$color-action-primary;
+    outline-offset: 2px;
+  }
+
+  .subscribe-form__email[aria-invalid="true"] { border-color: v.$color-feedback-error; }
+
+  .subscribe-form .subscribe-form__submit {
+    width: 100%;
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,58 @@
+@use "../utils/variables" as v;
+
+.error-page {
+  padding: clamp(24px, 2.36vw, 34px) v.$gutter-wide clamp(64px, 8.68vw, 125px);
+  text-align: center;
+}
+
+.error-page__code {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 5.3vw, 76px);
+  min-height: clamp(120px, 26vw, 324px);
+  color: v.$color-action-primary;
+  font-size: clamp(84px, 17.5vw, 252px);
+  font-weight: v.$font-weight-extrabold;
+  line-height: 1;
+}
+
+.error-page__code img {
+  width: clamp(104px, 24vw, 280px);
+  height: auto;
+  aspect-ratio: 280 / 288;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.error-page h1 {
+  margin-top: 16px;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: v.$font-weight-semibold;
+  line-height: 1.17;
+}
+
+.error-page__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.error-page p {
+  margin: 18px auto 0;
+  font-size: clamp(16px, 2vw, 19px);
+}
+
+.error-page .primary-button {
+  margin-top: 32px;
+}
+
+@media (max-width: v.$breakpoint-mobile) {
+  .error-page { padding-inline: v.$gutter-mobile; }
+}
+
+@media (max-width: v.$breakpoint-small) {
+  .error-page { padding-inline: v.$gutter-small; }
+}

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PAWLY — одежда для собак из гипоаллергенных тканей.">
+    <title>PAWLY — одежда для собак</title>
+    <link rel="preload" as="image" href="assets/images/hero-background.png" fetchpriority="high">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <div class="container site-header__row">
+        <a class="wordmark" href="#top">PAWLY</a>
+        <nav class="navigation navigation--desktop" aria-label="Основная навигация">
+          <ul class="navigation__list">
+            <li><a href="#brand">О бренде</a></li>
+            <li><a href="#catalog">Каталог</a></li>
+            <li><a href="#guides">Полезное</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <label class="site-header__control site-header__search site-header__search-inline">
+            <img src="assets/icons/search.svg" width="24" height="24" alt="">
+            <input type="search" aria-label="Поиск по PAWLY" placeholder="Поиск">
+          </label>
+          <button class="site-header__control site-header__search-toggle" type="button" aria-label="Открыть поле поиска" popovertarget="header-search-field">
+            <img src="assets/icons/search.svg" width="24" height="24" alt="">
+          </button>
+          <div class="site-header__search-popover" id="header-search-field" popover>
+            <label class="site-header__control site-header__search">
+              <img src="assets/icons/search.svg" width="24" height="24" alt="">
+              <input type="search" aria-label="Поиск по PAWLY" placeholder="Поиск" autofocus>
+            </label>
+          </div>
+          <div class="site-header__control site-header__account">
+            <button type="button" aria-label="Корзина" disabled>
+              <img src="assets/icons/cart.svg" width="24" height="24" alt="">
+            </button>
+            <span class="site-header__divider" aria-hidden="true">|</span>
+            <a href="404.html" aria-label="Личный кабинет">
+              <img src="assets/icons/user.svg" width="24" height="24" alt="">
+            </a>
+          </div>
+          <button class="site-header__control site-header__menu-toggle" type="button" aria-label="Открыть меню"
+                  aria-expanded="false" aria-haspopup="dialog" aria-controls="mobile-menu">
+            <img src="assets/icons/menu.svg" width="24" height="24" alt="">
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero__copy">
+            <h1 id="hero-title">Мягко, как в пледе. Тепло, как на ручках.</h1>
+            <p>Базовый гардероб для собак из гипоаллергенных тканей. Защищаем от холода, ветра и бережно сохраняем ухоженную шерсть.</p>
+          </div>
+          <a class="primary-button" href="#brand">О материалах</a>
+        </div>
+      </section>
+
+      <section class="task-catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="container">
+          <header class="task-catalog__heading">
+            <p class="task-catalog__label">Каталог по задачам</p>
+            <h2 id="catalog-title">Выбирайте не модель, а погоду за окном</h2>
+            <p class="task-catalog__intro">Погода меняется — а стиль остаётся. <br class="task-catalog__desktop-break">Три сценария для активных будней и уютных вечеров.</p>
+          </header>
+
+          <ul class="task-catalog__grid" role="list">
+            <li>
+              <article class="category-card category-card--wind" id="catalog-wind">
+                <img class="category-card__photo" src="assets/images/category-wind.jpg" width="720" height="900" alt="Собака в тёмном плаще с капюшоном" loading="lazy">
+                <div class="category-card__copy">
+                  <h3>Против ветра</h3>
+                  <p>Плащи и жилеты с защитной мембраной <br class="category-card__desktop-break">для сырой погоды</p>
+                </div>
+                <span class="category-card__arrow" aria-hidden="true">
+                  <img src="assets/icons/category-arrow.svg" width="31" height="26" alt="">
+                </span>
+              </article>
+            </li>
+            <li>
+              <article class="category-card category-card--walk" id="catalog-walk">
+                <img class="category-card__photo" src="assets/images/category-walk.jpg" width="1200" height="1200" alt="Собака в светлом прогулочном комбинезоне" loading="lazy">
+                <div class="category-card__copy">
+                  <h3>На прогулку</h3>
+                  <p>Комбинезоны и свитеры для активных выходов в -5...+10°С</p>
+                </div>
+                <span class="category-card__arrow" aria-hidden="true">
+                  <img src="assets/icons/category-arrow.svg" width="31" height="26" alt="">
+                </span>
+              </article>
+            </li>
+            <li>
+              <article class="category-card category-card--home" id="catalog-home">
+                <img class="category-card__photo" src="assets/images/category-home.jpg" width="736" height="1104" alt="Собака в голубой одежде" loading="lazy">
+                <div class="category-card__copy">
+                  <h3>Дома</h3>
+                  <p>Флисовые худи и пижамы <br class="category-card__desktop-break">для чувствительных к холоду пород</p>
+                </div>
+                <span class="category-card__arrow" aria-hidden="true">
+                  <img src="assets/icons/category-arrow.svg" width="31" height="26" alt="">
+                </span>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bestsellers" id="bestsellers" aria-labelledby="bestsellers-title">
+        <div class="container">
+          <header class="bestsellers__heading">
+            <p class="bestsellers__label">Бестселлеры</p>
+            <div class="bestsellers__heading-row">
+              <div>
+                <h2 id="bestsellers-title">Разбирают быстрее, чем шьём</h2>
+                <p class="bestsellers__intro">Встречайте наши самые свежие новинки, <br class="bestsellers__desktop-break">которые сделают прогулки еще комфортнее.</p>
+              </div>
+              <a class="primary-button bestsellers__link" href="#catalog">Весь каталог</a>
+            </div>
+          </header>
+
+          <ul class="bestsellers__grid" role="list">
+            <li>
+              <article class="product-card" id="product-1">
+                <div class="product-card__media">
+                  <img class="product-card__photo" src="assets/images/product-stripes.jpg" width="736" height="920" alt="Две собаки в полосатых тельняшках" loading="lazy">
+                  <div class="product-card__top">
+                    <span class="product-card__discount">-13%</span>
+                    <button class="product-card__favorite" type="button" aria-label="Избранное: Тельняшка PAWLY" aria-pressed="false">
+                      <img class="product-card__favorite-off" src="assets/icons/favorite-off.svg" width="24" height="24" alt="">
+                      <img class="product-card__favorite-on" src="assets/icons/favorite-on.svg" width="24" height="24" alt="">
+                    </button>
+                  </div>
+                </div>
+                <div class="product-card__details">
+                  <h3>Тельняшка PAWLY</h3>
+                  <div class="product-card__bottom">
+                    <p class="product-card__prices"><s>65,00 BYN</s> <span>56,55 BYN</span></p>
+                    <button class="product-card__quick-add" type="button" aria-label="Добавить в корзину: Тельняшка PAWLY" disabled>
+                      <img src="assets/icons/quick-add.svg" width="21" height="21" alt="">
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="product-card" id="product-2">
+                <div class="product-card__media">
+                  <img class="product-card__photo" src="assets/images/product-vest.jpg" width="768" height="1024" alt="Собака в светлом стёганом жилете" loading="lazy">
+                  <div class="product-card__top">
+                    <span class="product-card__discount">-13%</span>
+                    <button class="product-card__favorite" type="button" aria-label="Избранное: Стеганый жилет" aria-pressed="false">
+                      <img class="product-card__favorite-off" src="assets/icons/favorite-off.svg" width="24" height="24" alt="">
+                      <img class="product-card__favorite-on" src="assets/icons/favorite-on.svg" width="24" height="24" alt="">
+                    </button>
+                  </div>
+                </div>
+                <div class="product-card__details">
+                  <h3>Стеганый жилет</h3>
+                  <div class="product-card__bottom">
+                    <p class="product-card__prices"><s>105,00 BYN</s> <span>91,00 BYN</span></p>
+                    <button class="product-card__quick-add" type="button" aria-label="Добавить в корзину: Стеганый жилет" disabled>
+                      <img src="assets/icons/quick-add.svg" width="21" height="21" alt="">
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="product-card" id="product-3">
+                <div class="product-card__media">
+                  <img class="product-card__photo" src="assets/images/product-collar.jpg" width="736" height="1308" alt="Собака рядом с ошейниками разных цветов" loading="lazy">
+                  <div class="product-card__top">
+                    <span class="product-card__discount">-13%</span>
+                    <button class="product-card__favorite" type="button" aria-label="Избранное: Ошейник «Gold»" aria-pressed="false">
+                      <img class="product-card__favorite-off" src="assets/icons/favorite-off.svg" width="24" height="24" alt="">
+                      <img class="product-card__favorite-on" src="assets/icons/favorite-on.svg" width="24" height="24" alt="">
+                    </button>
+                  </div>
+                </div>
+                <div class="product-card__details">
+                  <h3>Ошейник «Gold»</h3>
+                  <div class="product-card__bottom">
+                    <p class="product-card__prices"><s>62,00 BYN</s> <span>53,94 BYN</span></p>
+                    <button class="product-card__quick-add" type="button" aria-label="Добавить в корзину: Ошейник «Gold»" disabled>
+                      <img src="assets/icons/quick-add.svg" width="21" height="21" alt="">
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="product-card" id="product-4">
+                <div class="product-card__media">
+                  <img class="product-card__photo" src="assets/images/product-sweater.jpg" width="959" height="1278" alt="Собака в свитере с цветами" loading="lazy">
+                  <div class="product-card__top">
+                    <span class="product-card__discount">-13%</span>
+                    <button class="product-card__favorite" type="button" aria-label="Избранное: Свитер «Daisy Bloom»" aria-pressed="false">
+                      <img class="product-card__favorite-off" src="assets/icons/favorite-off.svg" width="24" height="24" alt="">
+                      <img class="product-card__favorite-on" src="assets/icons/favorite-on.svg" width="24" height="24" alt="">
+                    </button>
+                  </div>
+                </div>
+                <div class="product-card__details">
+                  <h3>Свитер «Daisy Bloom»</h3>
+                  <div class="product-card__bottom">
+                    <p class="product-card__prices"><s>65,00 BYN</s> <span>56,55 BYN</span></p>
+                    <button class="product-card__quick-add" type="button" aria-label="Добавить в корзину: Свитер «Daisy Bloom»" disabled>
+                      <img src="assets/icons/quick-add.svg" width="21" height="21" alt="">
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="guides" id="guides" aria-labelledby="guides-title">
+        <div class="container">
+          <header class="guides__heading">
+            <p class="guides__label">Полезное</p>
+            <div class="guides__heading-row">
+              <h2 id="guides-title">Гайды от нашего кинолога</h2>
+              <a class="primary-button guides__link" href="#guide-list">Все статьи</a>
+            </div>
+          </header>
+
+          <ul class="guides__grid" role="list" aria-label="Гайды" tabindex="0">
+            <li id="guide-list">
+              <article class="article-card" id="guide-measurements">
+                <div class="article-card__media">
+                  <img class="article-card__photo" src="assets/images/guide-measurements.png" width="590" height="410" alt="У собаки измеряют обхват груди" loading="lazy">
+                  <p class="article-card__topic">Размер и посадка</p>
+                </div>
+                <div class="article-card__details">
+                  <p class="article-card__time">
+                    <img src="assets/icons/clock.svg" width="11" height="11" alt="">
+                    4 мин чтения
+                  </p>
+                  <h3>Как снять мерки за 2 минуты</h3>
+                  <p>Три точки замера, которые закрывают 9 из 10 вопросов <br class="article-card__desktop-break">о посадке.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="article-card" id="guide-2">
+                <div class="article-card__media">
+                  <img class="article-card__photo" src="assets/images/guide-care.png" width="396" height="275" alt="Капли воды на мембранной ткани" loading="lazy">
+                  <p class="article-card__topic">Уход за тканью</p>
+                </div>
+                <div class="article-card__details">
+                  <p class="article-card__time">
+                    <img src="assets/icons/clock.svg" width="11" height="11" alt="">
+                    3 мин чтения
+                  </p>
+                  <h3>Стирка флиса и мембраны: что нельзя делать</h3>
+                  <p>Почему кондиционер портит водоотталкивающий слой <br class="article-card__desktop-break">и чем его заменить.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="article-card" id="guide-3">
+                <div class="article-card__media">
+                  <img class="article-card__photo" src="assets/images/guide-weather.jpg" width="700" height="700" alt="Собака в утеплённой одежде" loading="lazy">
+                  <p class="article-card__topic">Сезон и погода</p>
+                </div>
+                <div class="article-card__details">
+                  <p class="article-card__time">
+                    <img src="assets/icons/clock.svg" width="11" height="11" alt="">
+                    5 мин чтения
+                  </p>
+                  <h3>Когда собаке точно нужна одежда</h3>
+                  <p>Разбираем по породам, размеру и возрасту — без общих фраз «на всякий случай».</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="brand-story" id="brand" aria-label="История бренда">
+        <div class="container">
+          <figure class="brand-story__figure">
+            <blockquote class="brand-story__quote">
+              <span class="brand-story__quote-mark" aria-hidden="true">“</span>
+              <p>Одежда для собак — это не костюм для фото, <br class="brand-story__desktop-break">а способ не заболеть после дождя. Мы шьём то, что реально носят каждый день.</p>
+            </blockquote>
+
+            <figcaption class="brand-founder">
+              <img class="brand-founder__photo" src="assets/images/founder.jpg" width="75" height="75" alt="Екатерина Морозова, основательница PAWLY" loading="lazy">
+              <div>
+                <p class="brand-founder__name">Екатерина Морозова</p>
+                <p class="brand-founder__role">Основательница PAWLY, кинолог</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <a class="primary-button brand-story__link" href="#brand">Узнать историю бренда</a>
+
+          <img class="brand-story__photo" src="assets/images/brand-story.jpg" width="1080" height="1338" alt="Четыре собаки в разноцветной одежде PAWLY" loading="lazy">
+        </div>
+      </section>
+
+      <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+        <div class="container">
+          <div class="subscribe__panel">
+            <div class="subscribe__copy">
+              <h2 id="subscribe-title">Теплые письма раз в неделю</h2>
+              <p>Новые модели, гайды и скидки для подписчиков — без спама</p>
+            </div>
+
+            <form class="subscribe-form" novalidate>
+              <div class="subscribe-form__control">
+                <input class="subscribe-form__email" type="email" name="email" autocomplete="email"
+                       placeholder="Ваш e-mail" aria-label="Ваш e-mail" aria-describedby="subscribe-message"
+                       pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+                <button class="primary-button subscribe-form__submit" type="submit" disabled>Подписаться</button>
+              </div>
+              <p class="subscribe-form__message" id="subscribe-message" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div class="container">
+        <div class="site-footer__top">
+          <div class="site-footer__brand">
+            <a class="wordmark" href="#top">PAWLY</a>
+            <p>Одежда для собак из гипоаллергенных тканей. Шьём в Минске с 2019 года и одеваем питомцев по всей Беларуси и России.</p>
+            <ul class="site-footer__socials" aria-label="Социальные сети" role="list">
+              <li>
+                <button class="site-footer__social" type="button" aria-label="Twitter" disabled>
+                  <img src="assets/icons/social-twitter.svg" width="28" height="28" alt="">
+                  <img class="site-footer__social-hover" src="assets/icons/social-twitter-hover.svg" width="28" height="28" alt="">
+                </button>
+              </li>
+              <li>
+                <button class="site-footer__social" type="button" aria-label="Facebook" disabled>
+                  <img src="assets/icons/social-facebook.svg" width="28" height="28" alt="">
+                  <img class="site-footer__social-hover" src="assets/icons/social-facebook-hover.svg" width="28" height="28" alt="">
+                </button>
+              </li>
+              <li>
+                <button class="site-footer__social" type="button" aria-label="Instagram" disabled>
+                  <img src="assets/icons/social-instagram.svg" width="28" height="28" alt="">
+                  <img class="site-footer__social-hover" src="assets/icons/social-instagram-hover.svg" width="28" height="28" alt="">
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="site-footer__nav" aria-label="Навигация в подвале">
+            <div class="site-footer__nav-group">
+              <h2>Каталог</h2>
+              <ul>
+                <li><a href="#catalog-wind">Дождевики</a></li>
+                <li><a href="#catalog-home">Свитеры и худи</a></li>
+                <li><a href="#catalog-walk">Комбинезоны</a></li>
+                <li><a href="#bestsellers">Всё новое</a></li>
+              </ul>
+            </div>
+
+            <div class="site-footer__nav-group">
+              <h2>Покупателям</h2>
+              <ul>
+                <li><a href="#guide-measurements">Таблица размеров</a></li>
+                <li>Доставка и оплата</li>
+                <li>Обмен и возврат</li>
+                <li><a href="#contacts">Контакты</a></li>
+              </ul>
+            </div>
+
+            <div class="site-footer__nav-group">
+              <h2>Бренд</h2>
+              <ul>
+                <li><a href="#brand">История</a></li>
+                <li>Мастерская</li>
+                <li><a href="#guides">Блог</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p id="contacts">© PAWLY. Минск, ул. Октябрьская, 5</p>
+          <p>Политика конфиденциальности · Публичная оферта</p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="mobile-menu" id="mobile-menu" aria-label="Мобильное меню">
+      <div class="site-header mobile-menu__header">
+        <div class="container site-header__row">
+          <a class="wordmark" href="#top">PAWLY</a>
+          <div class="site-header__actions">
+            <label class="site-header__control site-header__search site-header__search-inline">
+              <img src="assets/icons/search.svg" width="24" height="24" alt="">
+              <input type="search" aria-label="Поиск по PAWLY" placeholder="Поиск">
+            </label>
+            <button class="site-header__control site-header__search-toggle" type="button" aria-label="Открыть поле поиска" popovertarget="menu-search-field">
+              <img src="assets/icons/search.svg" width="24" height="24" alt="">
+            </button>
+            <div class="site-header__search-popover" id="menu-search-field" popover>
+              <label class="site-header__control site-header__search">
+                <img src="assets/icons/search.svg" width="24" height="24" alt="">
+                <input type="search" aria-label="Поиск по PAWLY" placeholder="Поиск" autofocus>
+              </label>
+            </div>
+            <div class="site-header__control site-header__account">
+              <button type="button" aria-label="Корзина" disabled>
+                <img src="assets/icons/cart.svg" width="24" height="24" alt="">
+              </button>
+              <span class="site-header__divider" aria-hidden="true">|</span>
+              <a href="404.html" aria-label="Личный кабинет">
+                <img src="assets/icons/user.svg" width="24" height="24" alt="">
+              </a>
+            </div>
+            <button class="site-header__control site-header__menu-close" type="button" aria-label="Закрыть меню" autofocus>
+              <img src="assets/icons/close.svg" width="24" height="24" alt="">
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav class="navigation navigation--mobile" aria-label="Основная навигация">
+        <ul class="container navigation__list">
+          <li><a href="#brand">О бренде</a></li>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#guides">Полезное</a></li>
+        </ul>
+      </nav>
+    </dialog>
+  </body>
+</html>

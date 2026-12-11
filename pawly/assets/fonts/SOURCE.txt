@@ -1,0 +1,5 @@
+Manrope, variable weight 200–800.
+Source: https://github.com/google/fonts/tree/main/ofl/manrope
+Original: Manrope[wght].ttf
+Converted losslessly to WOFF2 for local web use.
+License: SIL Open Font License 1.1; see OFL.txt.

@@ -1,0 +1,151 @@
+@use "../utils/variables" as v;
+
+.brand-story {
+  padding: 0 v.$gutter-wide 120px;
+}
+
+.brand-story__figure,
+.brand-story__quote {
+  margin: 0;
+}
+
+.brand-story__quote {
+  max-width: 760px;
+  font-size: 32px;
+  font-weight: v.$font-weight-semibold;
+  line-height: 40px;
+}
+
+.brand-story__quote-mark {
+  display: block;
+  margin-bottom: 24px;
+}
+
+.brand-founder {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+  font-weight: v.$font-weight-medium;
+}
+
+.brand-founder__photo {
+  width: 75px;
+  height: 75px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-founder__name {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.brand-founder__role {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.brand-story .brand-story__link {
+  min-width: 225px;
+  min-height: 44px;
+  margin-top: 32px;
+  background-color: v.$color-action-primary;
+}
+
+@media (hover: hover) {
+  .brand-story .brand-story__link:hover {
+    background-color: v.$color-action-primary-hover;
+  }
+}
+
+.brand-story__photo {
+  // Оставляем рядом с фотографией место для подписи и ссылки.
+  width: min(550px, calc(100% - 360px));
+  height: auto;
+  aspect-ratio: 5 / 3;
+  margin: -120px 0 0 auto;
+  border-radius: v.$radius-category-card;
+  object-fit: cover;
+  object-position: center 59%;
+}
+
+@media (max-width: v.$breakpoint-desktop) {
+  .brand-story { padding-bottom: 80px; }
+
+  .brand-story__desktop-break { display: none; }
+}
+
+@media (max-width: v.$breakpoint-tablet) {
+  .brand-story { padding-bottom: 72px; }
+
+  .brand-story__quote {
+    font-size: 28px;
+    line-height: 38px;
+  }
+
+  .brand-story__quote-mark { line-height: 36px; }
+
+  .brand-story__photo {
+    width: 100%;
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: v.$breakpoint-mobile) {
+  .brand-story { padding: 0 v.$gutter-mobile 64px; }
+
+  .brand-story__quote {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .brand-story__quote-mark { line-height: 34px; }
+
+  .brand-founder { gap: 16px; }
+
+  .brand-founder__photo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .brand-founder__name {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: v.$breakpoint-phone) {
+  .brand-story__quote {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .brand-story__quote-mark { line-height: inherit; }
+}
+
+@media (max-width: v.$breakpoint-small) {
+  .brand-story { padding-inline: v.$gutter-small; }
+
+  .brand-story__quote {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .brand-founder__photo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .brand-founder__name {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .brand-founder__role {
+    font-size: 12px;
+    line-height: 18px;
+  }
+}

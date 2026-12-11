@@ -1,0 +1,88 @@
+// Общие параметры из Figma. Все переменные проекта хранятся здесь.
+
+// Цвета
+$color-bg-page: #f3eef0;
+$color-bg-header: #faf6f7;
+$color-surface-control: #e9dee2;
+$color-bg-footer: #382a2f;
+$color-action-primary: #805469;
+$color-action-secondary: #8a5a72;
+$color-action-primary-hover: #70475b;
+$color-text-primary: #2f2528;
+$color-text-secondary: #6f6468;
+$color-text-inverse: #f4e8ec;
+$color-text-on-dark-muted: #bfaeb5;
+$color-surface-promo: #c9e987;
+$color-border-default: #d2c1c8;
+$color-icon-primary: #524248;
+$color-icon-muted: #6f6468;
+$color-icon-inverse: #fff9f5;
+$color-surface-newsletter: #dcc8d0;
+$color-surface-article: #ebdceb;
+$color-surface-newsletter-input: #f3e9ed;
+$color-feedback-error: #a73646;
+
+// Шрифт и начертания
+$font-main: "Manrope";
+$font-fallback: Arial, sans-serif;
+$font-size-base: 16px;
+$line-height-base: 1.5;
+$font-weight-extra-light: 200;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// Контейнер и боковые поля
+$container-width: 1120px;
+$gutter-wide: 40px;
+$gutter-mobile: 24px;
+$gutter-small: 16px;
+
+// Основные брейкпоинты
+$breakpoint-desktop: 992px;
+$breakpoint-tablet: 768px;
+$breakpoint-mobile: 576px;
+$breakpoint-small: 320px;
+
+// Повторяющиеся радиусы из макета
+$radius-category-card: 20px;
+$radius-product-media: 14px;
+$radius-article-card: 40px;
+$radius-pill: 40px;
+
+// Утверждённые длительности эффектов
+$duration-hover: 200ms;
+$duration-menu: 240ms;
+$duration-favorite: 260ms;
+
+// Шапка и главный экран
+$breakpoint-phone: 390px;
+$control-size: 38px;
+$color-text-subtle: #b6a4ab;
+$color-hero-button: #805468;
+
+// Каталог по задачам
+$catalog-gap: 20px;
+$color-category-gradient-pink: #e4b4cc;
+$color-category-gradient-light: #f7f1f6;
+$shadow-card-hover: 0 8px 18px rgb(47 37 40 / 14%);
+
+// Бестселлеры
+$product-card-width: 265px;
+$product-control-size: 24px;
+$radius-product-badge: 10px;
+$shadow-product-add: 0 2px 6px rgb(47 37 40 / 18%);
+
+// Гайды
+$article-card-width: 320px;
+$color-surface-category: #fcf9fb;
+
+// Подписка
+$subscribe-form-width: 375px;
+$breakpoint-subscribe-stack: 350px;
+
+// Подвал
+$color-footer-heading: #eedfe4;
+$color-footer-divider: #b9859a;

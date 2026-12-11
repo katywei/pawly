@@ -1,0 +1,109 @@
+@use "../utils/variables" as v;
+
+.bestsellers {
+  padding: 0 v.$gutter-wide 120px;
+}
+
+.bestsellers__label {
+  margin-bottom: 32px;
+  font-size: 18px;
+  font-weight: v.$font-weight-medium;
+  line-height: 14px;
+}
+
+.bestsellers__heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.bestsellers__heading h2 {
+  font-size: 32px;
+  font-weight: v.$font-weight-semibold;
+  line-height: 40px;
+}
+
+.bestsellers__intro {
+  max-width: 520px;
+  margin-top: 10px;
+}
+
+.bestsellers .bestsellers__link {
+  min-width: 170px;
+  flex: none;
+  margin-top: 0;
+  background-color: v.$color-action-primary;
+}
+
+@media (hover: hover) {
+  .bestsellers .bestsellers__link:hover {
+    background-color: v.$color-action-primary-hover;
+  }
+}
+
+.bestsellers__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 64px;
+}
+
+@media (max-width: v.$breakpoint-desktop) {
+  .bestsellers { padding-bottom: 80px; }
+
+  .bestsellers__label {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .bestsellers__desktop-break { display: none; }
+
+  .bestsellers__grid { margin-top: 48px; }
+}
+
+@media (max-width: v.$breakpoint-tablet) {
+  .bestsellers { padding-bottom: 72px; }
+
+  .bestsellers__heading h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .bestsellers .bestsellers__link { min-width: 150px; }
+
+  .bestsellers__grid {
+    grid-template-columns: repeat(2, minmax(0, v.$product-card-width));
+    justify-content: center;
+    gap: 32px;
+  }
+}
+
+@media (max-width: v.$breakpoint-mobile) {
+  .bestsellers { padding: 0 v.$gutter-mobile 64px; }
+
+  .bestsellers__heading-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .bestsellers__heading h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .bestsellers__grid {
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+    margin-top: 32px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bestsellers__grid > li { flex: 0 0 v.$product-card-width; }
+}
+
+@media (max-width: v.$breakpoint-small) {
+  .bestsellers { padding-inline: v.$gutter-small; }
+}

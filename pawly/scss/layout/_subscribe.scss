@@ -1,0 +1,57 @@
+@use "../utils/variables" as v;
+
+.subscribe {
+  padding: 0 v.$gutter-wide 120px;
+}
+
+.subscribe__panel {
+  display: grid;
+  min-height: 180px;
+  grid-template-columns: minmax(0, 468px) minmax(250px, v.$subscribe-form-width);
+  align-items: center;
+  gap: 80px;
+  padding: 59px 8.66%;
+  border-radius: v.$radius-pill;
+  background-color: v.$color-surface-newsletter;
+}
+
+.subscribe__copy h2 {
+  margin-bottom: 4px;
+  font-size: 24px;
+  font-weight: v.$font-weight-medium;
+  line-height: 32px;
+}
+
+@media (max-width: v.$breakpoint-desktop) {
+  .subscribe { padding-bottom: 80px; }
+
+  .subscribe__panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 48px;
+  }
+
+  .subscribe__copy h2 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+@media (max-width: v.$breakpoint-tablet) {
+  .subscribe { padding-bottom: 72px; }
+}
+
+@media (max-width: v.$breakpoint-mobile) {
+  .subscribe { padding: 0 v.$gutter-mobile 64px; }
+
+  .subscribe__panel { padding: 32px 24px; }
+
+  .subscribe__copy h2 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: v.$breakpoint-small) {
+  .subscribe { padding-inline: v.$gutter-small; }
+}

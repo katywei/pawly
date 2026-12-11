@@ -1,0 +1,74 @@
+@use "../utils/variables" as v;
+
+.task-catalog {
+  padding: 120px v.$gutter-wide;
+}
+
+.task-catalog__label {
+  margin-bottom: 32px;
+  font-size: 18px;
+  font-weight: v.$font-weight-medium;
+  line-height: 14px;
+}
+
+.task-catalog__heading h2 {
+  max-width: 360px;
+  font-size: 32px;
+  font-weight: v.$font-weight-semibold;
+  line-height: 40px;
+}
+
+.task-catalog__intro {
+  max-width: 412px;
+  margin-top: 10px;
+}
+
+.task-catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: v.$catalog-gap;
+  margin-top: 32px;
+}
+
+@media (max-width: v.$breakpoint-desktop) {
+  .task-catalog { padding-block: 80px; }
+
+  .task-catalog__label {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .task-catalog__heading h2 { max-width: 560px; }
+
+  .task-catalog__intro { max-width: 520px; }
+
+  .task-catalog__desktop-break { display: none; }
+}
+
+@media (max-width: v.$breakpoint-tablet) {
+  .task-catalog { padding-block: 72px; }
+
+  .task-catalog__heading h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .task-catalog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: v.$breakpoint-mobile) {
+  .task-catalog { padding: 64px v.$gutter-mobile; }
+
+  .task-catalog__heading h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .task-catalog__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: v.$breakpoint-small) {
+  .task-catalog { padding-inline: v.$gutter-small; }
+}

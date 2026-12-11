@@ -1,0 +1,24 @@
+@use "../utils/variables" as v;
+
+body {
+  font-family: v.$font-main, v.$font-fallback;
+  font-size: v.$font-size-base;
+  line-height: v.$line-height-base;
+  color: v.$color-text-primary;
+  background-color: v.$color-bg-page;
+}
+
+.container {
+  max-width: v.$container-width;
+  margin: 0 auto;
+}
+
+a,
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

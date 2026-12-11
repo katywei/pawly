@@ -1,0 +1,42 @@
+@use "../utils/variables" as v;
+
+.primary-button {
+  display: inline-flex;
+  min-width: 160px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40px;
+  padding: 10px 20px;
+  border-radius: v.$radius-pill;
+  color: v.$color-text-inverse;
+  background-color: v.$color-hero-button;
+  font-weight: v.$font-weight-medium;
+  transition: background-color v.$duration-hover;
+}
+
+@media (hover: hover) {
+  .primary-button:hover {
+    background-color: v.$color-action-primary-hover;
+  }
+}
+
+@media (max-width: v.$breakpoint-desktop) {
+  .primary-button { margin-top: 32px; }
+}
+
+@media (max-width: v.$breakpoint-tablet) {
+  .primary-button { min-height: 44px; }
+}
+
+@media (max-width: v.$breakpoint-mobile) {
+  .primary-button { min-width: 150px; }
+}
+
+@media (max-width: v.$breakpoint-small) {
+  .primary-button { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-button { transition: none; }
+}

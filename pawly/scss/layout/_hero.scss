@@ -1,0 +1,87 @@
+@use "../utils/variables" as v;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 720px;
+  padding: 320px v.$gutter-wide 80px;
+  color: v.$color-text-inverse;
+  background-color: #777171;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: -40px 0;
+  content: "";
+  background: url("../assets/images/hero-background.png") center / cover no-repeat;
+  clip-path: inset(40px 0);
+}
+
+.hero__copy h1 {
+  max-width: 511px;
+  font-size: 48px;
+  font-weight: v.$font-weight-bold;
+  line-height: 56px;
+  letter-spacing: -0.01em;
+}
+
+.hero__copy p {
+  max-width: 460px;
+  margin-top: 10px;
+}
+
+@media (max-width: v.$breakpoint-desktop) {
+  .hero {
+    display: grid;
+    align-content: end;
+    min-height: 650px;
+    padding-block: 48px;
+  }
+
+  .hero > .container { width: 100%; }
+
+  .hero::before {
+    inset: 0;
+    clip-path: none;
+  }
+
+  .hero__copy h1 {
+    max-width: 460px;
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+
+@media (max-width: v.$breakpoint-tablet) {
+  .hero { min-height: 600px; }
+}
+
+@media (max-width: v.$breakpoint-mobile) {
+  .hero {
+    min-height: 620px;
+    padding: 40px v.$gutter-mobile;
+  }
+
+  .hero__copy h1 {
+    max-width: 511px;
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+
+@media (max-width: v.$breakpoint-phone) {
+  .hero__copy h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+
+@media (max-width: v.$breakpoint-small) {
+  .hero { padding: 32px v.$gutter-small; }
+
+  .hero__copy h1 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
