@@ -4,6 +4,7 @@
   width: 100%;
   max-width: v.$subscribe-form-width;
   justify-self: center;
+  position: relative;
 }
 
 .subscribe-form__control {
@@ -15,6 +16,7 @@
   border: 1px solid v.$color-border-default;
   border-radius: v.$radius-pill;
   background-color: v.$color-surface-newsletter-input;
+  transition: border-color v.$duration-hover ease-out;
 }
 
 .subscribe-form__email {
@@ -73,6 +75,18 @@
 
 .subscribe-form:has(.subscribe-form__email[aria-invalid="true"]) .subscribe-form__message {
   color: v.$color-feedback-error;
+}
+
+// В широком блоке под подсказку уже оставлено место.
+@media (width > v.$breakpoint-desktop) {
+  .subscribe-form__message {
+    position: absolute;
+    inset: 100% 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subscribe-form__control { transition: none; }
 }
 
 @media (max-width: v.$breakpoint-desktop) {

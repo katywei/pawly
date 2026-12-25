@@ -15,7 +15,13 @@
 }
 
 .navigation__list a {
-  transition: color v.$duration-hover;
+  transition: color v.$duration-hover ease-out;
+}
+
+.navigation--desktop a:focus-visible {
+  border-radius: v.$radius-pill;
+  outline-color: v.$color-action-primary;
+  outline-offset: 4px;
 }
 
 @media (hover: hover) {

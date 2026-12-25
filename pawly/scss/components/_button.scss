@@ -12,7 +12,7 @@
   color: v.$color-text-inverse;
   background-color: v.$color-hero-button;
   font-weight: v.$font-weight-medium;
-  transition: background-color v.$duration-hover;
+  transition: background-color v.$duration-hover ease-out;
 }
 
 @media (hover: hover) {

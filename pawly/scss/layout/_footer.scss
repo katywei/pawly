@@ -40,7 +40,7 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity v.$duration-hover;
+  transition: opacity v.$duration-hover ease-out;
 }
 
 .site-footer__nav {
@@ -136,4 +136,4 @@
   }
 }
 
-.site-footer__social:disabled { cursor: pointer; }
+.site-footer a:focus-visible { outline-color: v.$color-footer-heading; }

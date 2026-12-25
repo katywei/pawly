@@ -78,7 +78,7 @@ button:not(:disabled) {
   color: #f4e8ec;
   background-color: #805468;
   font-weight: 500;
-  transition: background-color 200ms;
+  transition: background-color 200ms ease-out;
 }
 
 @media (hover: hover) {
@@ -126,7 +126,13 @@ button:not(:disabled) {
 }
 
 .navigation__list a {
-  transition: color 200ms;
+  transition: color 200ms ease-out;
+}
+
+.navigation--desktop a:focus-visible {
+  border-radius: 40px;
+  outline-color: #805469;
+  outline-offset: 4px;
 }
 
 @media (hover: hover) {
@@ -281,7 +287,6 @@ header.site-header {
   width: 75px;
 }
 
-.site-header__account button,
 .site-header__account a {
   cursor: pointer;
   padding: 0;
@@ -372,6 +377,14 @@ header.site-header {
     right: 16px;
   }
 }
+.site-header__search-submit {
+  display: block;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 .site-header__search input {
   width: 100%;
   min-width: 0;
@@ -409,7 +422,7 @@ header.site-header {
   z-index: -1;
   inset: -40px 0;
   content: "";
-  background: url("../assets/images/hero-background.png") center/cover no-repeat;
+  background: url("../assets/images/hero-background.png") center / cover no-repeat;
   clip-path: inset(40px 0);
 }
 
@@ -508,7 +521,7 @@ header.site-header {
   position: relative;
   min-height: 128px;
   padding: 32px 24px 16px;
-  background-image: linear-gradient(rgba(228, 180, 204, 0.03), rgba(228, 180, 204, 0.34) 34.875%, rgba(228, 180, 204, 0.76) 69.75%, rgba(228, 180, 204, 0.94) 108.5%), linear-gradient(rgba(247, 241, 246, 0.03) 5.078%, rgba(247, 241, 246, 0.34) 25.539%, rgba(247, 241, 246, 0.76) 46%, rgba(247, 241, 246, 0.94) 68.734%, rgba(247, 241, 246, 0.995) 91.469%);
+  background-image: linear-gradient(rgba(228, 180, 204, 0.03), rgba(228, 180, 204, 0.34) 34.875%, rgba(228, 180, 204, 0.76) 69.75%, rgba(228, 180, 204, 0.94) 108.5%), linear-gradient(rgba(247, 241, 246, 0.03) 5.078%, rgba(247, 241, 246, 0.34) 25.539%, rgba(247, 241, 246, 0.76) 46%, rgba(247, 241, 246, 0.94) 68.734%, rgba(247, 241, 246, 0.995) 91.469%, #f7f1f6 118.75%);
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -521,6 +534,17 @@ header.site-header {
   line-height: 28px;
 }
 
+.category-card__link {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.category-card__link:focus-visible {
+  outline: 3px solid #805469;
+  outline-offset: -3px;
+}
+
 .category-card__arrow {
   position: absolute;
   top: 24px;
@@ -531,16 +555,15 @@ header.site-header {
   place-items: center;
   border-radius: 50%;
   background-color: #8a5a72;
-  transition: background-color 200ms;
+  transition: background-color 200ms ease-out;
 }
 
 @media (hover: hover) {
   .category-card:hover {
     box-shadow: 0 8px 18px rgba(47, 37, 40, 0.14);
   }
-  .category-card__arrow:hover {
-    cursor: pointer;
-    background-color: #805469;
+  .category-card:hover .category-card__arrow {
+    background-color: #70475b;
   }
 }
 @media (max-width: 992px) {
@@ -653,7 +676,21 @@ header.site-header {
   }
 }
 .product-card {
+  position: relative;
+  isolation: isolate;
   min-height: 460px;
+}
+
+.product-card__link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.product-card__link:focus-visible::after {
+  outline: 3px solid #805469;
+  outline-offset: -3px;
+  border-radius: 14px;
 }
 
 .product-card__media {
@@ -661,6 +698,7 @@ header.site-header {
   height: 360px;
   overflow: hidden;
   border-radius: 14px;
+  transition: box-shadow 200ms ease-out;
 }
 
 .product-card__photo {
@@ -688,6 +726,8 @@ header.site-header {
 
 .product-card__favorite,
 .product-card__quick-add {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: 24px;
   height: 24px;
@@ -713,7 +753,7 @@ header.site-header {
   0%, 100% {
     transform: scale(1);
   }
-  45% {
+  46.154% {
     transform: scale(1.2);
   }
 }
@@ -759,10 +799,13 @@ header.site-header {
 .product-card__quick-add {
   border-radius: 50%;
   background-color: #8a5a72;
-  transition: background-color 200ms, box-shadow 200ms;
+  transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
 }
 
 @media (hover: hover) {
+  .product-card:hover .product-card__media {
+    box-shadow: 0 8px 18px rgba(47, 37, 40, 0.14);
+  }
   .product-card__quick-add:hover {
     background-color: #805469;
     box-shadow: 0 2px 6px rgba(47, 37, 40, 0.18);
@@ -783,14 +826,11 @@ header.site-header {
   .product-card__favorite[aria-pressed=true] .product-card__favorite-on {
     animation: none;
   }
+  .product-card__media,
   .product-card__quick-add {
     transition: none;
   }
 }
-.product-card__quick-add:disabled {
-  cursor: pointer;
-}
-
 .bestsellers {
   padding: 0 40px 120px;
 }
@@ -901,12 +941,26 @@ header.site-header {
   }
 }
 .article-card {
+  position: relative;
+  isolation: isolate;
   height: 100%;
   min-height: 366px;
   overflow: hidden;
   border-radius: 40px;
   background-color: #ebdceb;
   transition: box-shadow 200ms ease-out;
+}
+
+.article-card__link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.article-card__link:focus-visible::after {
+  outline: 3px solid #805469;
+  outline-offset: -3px;
+  border-radius: 40px;
 }
 
 .article-card__media {
@@ -1158,7 +1212,7 @@ header.site-header {
 .brand-story__photo {
   width: min(550px, 100% - 360px);
   height: auto;
-  aspect-ratio: 5/3;
+  aspect-ratio: 5 / 3;
   margin: -120px 0 0 auto;
   border-radius: 20px;
   object-fit: cover;
@@ -1246,6 +1300,7 @@ header.site-header {
   width: 100%;
   max-width: 375px;
   justify-self: center;
+  position: relative;
 }
 
 .subscribe-form__control {
@@ -1257,6 +1312,7 @@ header.site-header {
   border: 1px solid #d2c1c8;
   border-radius: 40px;
   background-color: #f3e9ed;
+  transition: border-color 200ms ease-out;
 }
 
 .subscribe-form__email {
@@ -1316,6 +1372,17 @@ header.site-header {
   color: #a73646;
 }
 
+@media (width > 992px) {
+  .subscribe-form__message {
+    position: absolute;
+    inset: 100% 0 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subscribe-form__control {
+    transition: none;
+  }
+}
 @media (max-width: 992px) {
   .subscribe-form__control {
     padding-right: 7px;
@@ -1448,7 +1515,7 @@ header.site-header {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 200ms;
+  transition: opacity 200ms ease-out;
 }
 
 .site-footer__nav {
@@ -1552,8 +1619,8 @@ header.site-header {
     transition: none;
   }
 }
-.site-footer__social:disabled {
-  cursor: pointer;
+.site-footer a:focus-visible {
+  outline-color: #eedfe4;
 }
 
 .error-page {
@@ -1576,7 +1643,7 @@ header.site-header {
 .error-page__code img {
   width: clamp(104px, 24vw, 280px);
   height: auto;
-  aspect-ratio: 280/288;
+  aspect-ratio: 280 / 288;
   border-radius: 50%;
   object-fit: cover;
 }

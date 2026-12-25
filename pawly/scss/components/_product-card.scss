@@ -1,7 +1,21 @@
 @use "../utils/variables" as v;
 
 .product-card {
+  position: relative;
+  isolation: isolate;
   min-height: 460px;
+}
+
+.product-card__link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.product-card__link:focus-visible::after {
+  outline: 3px solid v.$color-action-primary;
+  outline-offset: -3px;
+  border-radius: v.$radius-product-media;
 }
 
 .product-card__media {
@@ -9,6 +23,7 @@
   height: 360px;
   overflow: hidden;
   border-radius: v.$radius-product-media;
+  transition: box-shadow v.$duration-hover ease-out;
 }
 
 .product-card__photo {
@@ -36,6 +51,9 @@
 
 .product-card__favorite,
 .product-card__quick-add {
+  // Управление избранным и корзиной остаётся поверх ссылки на товар.
+  position: relative;
+  z-index: 1;
   display: grid;
   width: v.$product-control-size;
   height: v.$product-control-size;
@@ -59,7 +77,8 @@
 
 @keyframes favorite-pop {
   0%, 100% { transform: scale(1); }
-  45% { transform: scale(1.2); }
+  // Пик через 120 мс, возврат за оставшиеся 140 мс.
+  46.154% { transform: scale(1.2); }
 }
 
 .product-card__details {
@@ -102,10 +121,12 @@
 .product-card__quick-add {
   border-radius: 50%;
   background-color: v.$color-action-secondary;
-  transition: background-color v.$duration-hover, box-shadow v.$duration-hover;
+  transition: background-color v.$duration-hover ease-out, box-shadow v.$duration-hover ease-out;
 }
 
 @media (hover: hover) {
+  .product-card:hover .product-card__media { box-shadow: v.$shadow-card-hover; }
+
   .product-card__quick-add:hover {
     background-color: v.$color-action-primary;
     box-shadow: v.$shadow-product-add;
@@ -122,7 +143,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .product-card__favorite[aria-pressed="true"] .product-card__favorite-on { animation: none; }
+  .product-card__media,
   .product-card__quick-add { transition: none; }
 }
-
-.product-card__quick-add:disabled { cursor: pointer; }

@@ -57,15 +57,26 @@ function initSubscribeForm() {
   const submitButton = form.querySelector('.subscribe-form__submit');
   const message = form.querySelector('.subscribe-form__message');
 
-  email.addEventListener('input', () => {
+  function resetFeedback() {
     email.removeAttribute('aria-invalid');
     message.textContent = '';
     submitButton.textContent = 'Подписаться';
-  });
+    delete form.dataset.success;
+  }
+
+  email.addEventListener('input', resetFeedback);
 
   form.addEventListener('submit', (event) => {
     // Учебная форма проверяет адрес прямо в браузере.
     event.preventDefault();
+
+    // Повторное нажатие «Готово» возвращает форму к начальному виду.
+    if (form.dataset.success) {
+      form.reset();
+      resetFeedback();
+      email.focus();
+      return;
+    }
 
     if (!email.validity.valid) {
       email.setAttribute('aria-invalid', 'true');
@@ -75,11 +86,10 @@ function initSubscribeForm() {
     }
 
     email.removeAttribute('aria-invalid');
+    form.dataset.success = 'true';
     submitButton.textContent = 'Готово';
     message.textContent = 'Спасибо! Вы с нами.';
   });
-
-  submitButton.disabled = false;
 }
 
 initMenu();

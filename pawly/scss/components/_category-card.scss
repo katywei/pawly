@@ -43,7 +43,8 @@
       rgba(v.$color-category-gradient-light, 0.34) 25.539%,
       rgba(v.$color-category-gradient-light, 0.76) 46%,
       rgba(v.$color-category-gradient-light, 0.94) 68.734%,
-      rgba(v.$color-category-gradient-light, 0.995) 91.469%
+      rgba(v.$color-category-gradient-light, 0.995) 91.469%,
+      v.$color-category-gradient-light 118.75%
     );
   font-size: 14px;
   font-weight: v.$font-weight-medium;
@@ -57,6 +58,17 @@
   line-height: 28px;
 }
 
+.category-card__link {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.category-card__link:focus-visible {
+  outline: 3px solid v.$color-action-primary;
+  outline-offset: -3px;
+}
+
 .category-card__arrow {
   position: absolute;
   top: 24px;
@@ -67,7 +79,7 @@
   place-items: center;
   border-radius: 50%;
   background-color: v.$color-action-secondary;
-  transition: background-color v.$duration-hover;
+  transition: background-color v.$duration-hover ease-out;
 }
 
 @media (hover: hover) {
@@ -75,9 +87,8 @@
     box-shadow: v.$shadow-card-hover;
   }
 
-  .category-card__arrow:hover {
-    cursor: pointer;
-    background-color: v.$color-action-primary;
+  .category-card:hover .category-card__arrow {
+    background-color: v.$color-action-primary-hover;
   }
 }
 
